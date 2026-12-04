@@ -16,3 +16,10 @@ export class NotFoundError extends AppError {
     super(404, "NOT_FOUND", message);
   }
 }
+
+// 401. The code tells the web app whether a refresh may help (TOKEN_EXPIRED) or the person must log in.
+export class UnauthorizedError extends AppError {
+  constructor(code: "NOT_LOGGED_IN" | "TOKEN_EXPIRED" | "BAD_CREDENTIALS", message: string) {
+    super(401, code, message);
+  }
+}

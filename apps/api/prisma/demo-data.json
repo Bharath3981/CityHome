@@ -1,0 +1,745 @@
+{
+ "categories": [
+  {
+   "slug": "furniture",
+   "name": "Furniture",
+   "parent": null
+  },
+  {
+   "slug": "sofas",
+   "name": "Sofas",
+   "parent": "furniture"
+  },
+  {
+   "slug": "chairs",
+   "name": "Chairs",
+   "parent": "furniture"
+  },
+  {
+   "slug": "dining-tables",
+   "name": "Dining Tables",
+   "parent": "furniture"
+  },
+  {
+   "slug": "beds",
+   "name": "Beds",
+   "parent": "furniture"
+  },
+  {
+   "slug": "mattresses",
+   "name": "Mattresses",
+   "parent": null
+  },
+  {
+   "slug": "home-decor",
+   "name": "Home Decor",
+   "parent": null
+  },
+  {
+   "slug": "lamps",
+   "name": "Lamps",
+   "parent": "home-decor"
+  },
+  {
+   "slug": "rugs",
+   "name": "Rugs",
+   "parent": "home-decor"
+  },
+  {
+   "slug": "outdoor",
+   "name": "Outdoor",
+   "parent": null
+  },
+  {
+   "slug": "appliances",
+   "name": "Appliances",
+   "parent": null
+  },
+  {
+   "slug": "electronics",
+   "name": "Electronics",
+   "parent": null
+  },
+  {
+   "slug": "storage",
+   "name": "Storage",
+   "parent": null
+  }
+ ],
+ "products": [
+  {
+   "name": "Harlow 3-Seat Sofa",
+   "slug": "harlow-3-seat-sofa",
+   "category": "sofas",
+   "brand": "Harbor & Oak",
+   "collection": "Harlow",
+   "priceMinor": 89900,
+   "compareAtMinor": 119900,
+   "material": "Woven fabric",
+   "widthIn": 86,
+   "heightIn": 34,
+   "depthIn": 38,
+   "description": "A deep, relaxed sofa with removable cushion covers.",
+   "variants": [
+    {
+     "sku": "CH-1000-1",
+     "color": "Charcoal",
+     "hex": "#4b4f55",
+     "image": "media/sofa-charcoal.svg",
+     "stock": 3
+    },
+    {
+     "sku": "CH-1000-2",
+     "color": "Oat",
+     "hex": "#d8cbb5",
+     "image": "media/sofa-oat.svg",
+     "stock": 6
+    },
+    {
+     "sku": "CH-1000-3",
+     "color": "Navy",
+     "hex": "#2f4468",
+     "image": "media/sofa-navy.svg",
+     "stock": 9
+    }
+   ]
+  },
+  {
+   "name": "Harlow Loveseat",
+   "slug": "harlow-loveseat",
+   "category": "sofas",
+   "brand": "Harbor & Oak",
+   "collection": "Harlow",
+   "priceMinor": 69900,
+   "compareAtMinor": null,
+   "material": "Woven fabric",
+   "widthIn": 62,
+   "heightIn": 34,
+   "depthIn": 38,
+   "description": "The Harlow shape for smaller rooms.",
+   "variants": [
+    {
+     "sku": "CH-1001-1",
+     "color": "Charcoal",
+     "hex": "#4b4f55",
+     "image": "media/sofa-charcoal.svg",
+     "stock": 8
+    },
+    {
+     "sku": "CH-1001-2",
+     "color": "Oat",
+     "hex": "#d8cbb5",
+     "image": "media/sofa-oat.svg",
+     "stock": 11
+    }
+   ]
+  },
+  {
+   "name": "Marlin Modular Sofa",
+   "slug": "marlin-modular-sofa",
+   "category": "sofas",
+   "brand": "Northlight",
+   "collection": null,
+   "priceMinor": 149900,
+   "compareAtMinor": 179900,
+   "material": "Performance fabric",
+   "widthIn": 112,
+   "heightIn": 33,
+   "depthIn": 40,
+   "description": "Three pieces you can arrange as you like.",
+   "variants": [
+    {
+     "sku": "CH-1002-1",
+     "color": "Navy",
+     "hex": "#2f4468",
+     "image": "media/sofa-navy.svg",
+     "stock": 13
+    },
+    {
+     "sku": "CH-1002-2",
+     "color": "Sage",
+     "hex": "#8ea58c",
+     "image": "media/sofa-sage.svg",
+     "stock": 4
+    }
+   ]
+  },
+  {
+   "name": "Pico Accent Chair",
+   "slug": "pico-accent-chair",
+   "category": "chairs",
+   "brand": "Northlight",
+   "collection": null,
+   "priceMinor": 24900,
+   "compareAtMinor": null,
+   "material": "Boucle",
+   "widthIn": 30,
+   "heightIn": 32,
+   "depthIn": 31,
+   "description": "A rounded accent chair on a swivel base.",
+   "variants": [
+    {
+     "sku": "CH-1003-1",
+     "color": "Oat",
+     "hex": "#d8cbb5",
+     "image": "media/chair-oat.svg",
+     "stock": 6
+    },
+    {
+     "sku": "CH-1003-2",
+     "color": "Rust",
+     "hex": "#a8553a",
+     "image": "media/chair-rust.svg",
+     "stock": 0
+    },
+    {
+     "sku": "CH-1003-3",
+     "color": "Sage",
+     "hex": "#8ea58c",
+     "image": "media/chair-sage.svg",
+     "stock": 12
+    }
+   ]
+  },
+  {
+   "name": "Arden Dining Chair",
+   "slug": "arden-dining-chair",
+   "category": "chairs",
+   "brand": "Harbor & Oak",
+   "collection": "Arden",
+   "priceMinor": 12900,
+   "compareAtMinor": 15900,
+   "material": "Solid oak",
+   "widthIn": 19,
+   "heightIn": 33,
+   "depthIn": 21,
+   "description": "A simple spindle-back dining chair.",
+   "variants": [
+    {
+     "sku": "CH-1004-1",
+     "color": "Oak",
+     "hex": "#b98b57",
+     "image": "media/chair-oak.svg",
+     "stock": 0
+    },
+    {
+     "sku": "CH-1004-2",
+     "color": "Walnut",
+     "hex": "#6b4a32",
+     "image": "media/chair-walnut.svg",
+     "stock": 14
+    },
+    {
+     "sku": "CH-1004-3",
+     "color": "Black",
+     "hex": "#26272a",
+     "image": "media/chair-black.svg",
+     "stock": 5
+    }
+   ]
+  },
+  {
+   "name": "Arden Dining Table",
+   "slug": "arden-dining-table",
+   "category": "dining-tables",
+   "brand": "Harbor & Oak",
+   "collection": "Arden",
+   "priceMinor": 64900,
+   "compareAtMinor": null,
+   "material": "Solid oak",
+   "widthIn": 72,
+   "heightIn": 30,
+   "depthIn": 38,
+   "description": "Seats six, with softly rounded corners.",
+   "variants": [
+    {
+     "sku": "CH-1005-1",
+     "color": "Oak",
+     "hex": "#b98b57",
+     "image": "media/table-oak.svg",
+     "stock": 4
+    },
+    {
+     "sku": "CH-1005-2",
+     "color": "Walnut",
+     "hex": "#6b4a32",
+     "image": "media/table-walnut.svg",
+     "stock": 7
+    }
+   ]
+  },
+  {
+   "name": "Luma Round Table",
+   "slug": "luma-round-table",
+   "category": "dining-tables",
+   "brand": "Northlight",
+   "collection": null,
+   "priceMinor": 39900,
+   "compareAtMinor": 49900,
+   "material": "Engineered wood",
+   "widthIn": 42,
+   "heightIn": 30,
+   "depthIn": 42,
+   "description": "A pedestal table for four.",
+   "variants": [
+    {
+     "sku": "CH-1006-1",
+     "color": "White",
+     "hex": "#ededea",
+     "image": "media/table-white.svg",
+     "stock": 9
+    },
+    {
+     "sku": "CH-1006-2",
+     "color": "Black",
+     "hex": "#26272a",
+     "image": "media/table-black.svg",
+     "stock": 12
+    }
+   ]
+  },
+  {
+   "name": "Tamsin Upholstered Bed",
+   "slug": "tamsin-upholstered-bed",
+   "category": "beds",
+   "brand": "Harbor & Oak",
+   "collection": "Tamsin",
+   "priceMinor": 79900,
+   "compareAtMinor": 99900,
+   "material": "Linen blend",
+   "widthIn": 64,
+   "heightIn": 48,
+   "depthIn": 86,
+   "description": "A queen bed with a padded, channelled headboard.",
+   "variants": [
+    {
+     "sku": "CH-1007-1",
+     "color": "Oat",
+     "hex": "#d8cbb5",
+     "image": "media/bed-oat.svg",
+     "stock": 14
+    },
+    {
+     "sku": "CH-1007-2",
+     "color": "Charcoal",
+     "hex": "#4b4f55",
+     "image": "media/bed-charcoal.svg",
+     "stock": 5
+    }
+   ]
+  },
+  {
+   "name": "Kepler Platform Bed",
+   "slug": "kepler-platform-bed",
+   "category": "beds",
+   "brand": "Northlight",
+   "collection": null,
+   "priceMinor": 52900,
+   "compareAtMinor": null,
+   "material": "Solid wood",
+   "widthIn": 62,
+   "heightIn": 36,
+   "depthIn": 83,
+   "description": "A low platform bed with no box spring needed.",
+   "variants": [
+    {
+     "sku": "CH-1008-1",
+     "color": "Walnut",
+     "hex": "#6b4a32",
+     "image": "media/bed-walnut.svg",
+     "stock": 7
+    },
+    {
+     "sku": "CH-1008-2",
+     "color": "Oak",
+     "hex": "#b98b57",
+     "image": "media/bed-oak.svg",
+     "stock": 10
+    }
+   ]
+  },
+  {
+   "name": "Cloudrest 10 in. Hybrid Mattress",
+   "slug": "cloudrest-10-in-hybrid-mattress",
+   "category": "mattresses",
+   "brand": "Slumberly",
+   "collection": null,
+   "priceMinor": 59900,
+   "compareAtMinor": 79900,
+   "material": "Foam and coils",
+   "widthIn": 60,
+   "heightIn": 10,
+   "depthIn": 80,
+   "description": "A medium-firm queen mattress with zoned coils.",
+   "variants": [
+    {
+     "sku": "CH-1009-1",
+     "color": "White",
+     "hex": "#ededea",
+     "image": "media/mattress-white.svg",
+     "stock": 12
+    }
+   ]
+  },
+  {
+   "name": "Cloudrest 8 in. Foam Mattress",
+   "slug": "cloudrest-8-in-foam-mattress",
+   "category": "mattresses",
+   "brand": "Slumberly",
+   "collection": null,
+   "priceMinor": 29900,
+   "compareAtMinor": 34900,
+   "material": "Memory foam",
+   "widthIn": 60,
+   "heightIn": 8,
+   "depthIn": 80,
+   "description": "A compact queen mattress that arrives rolled.",
+   "variants": [
+    {
+     "sku": "CH-1010-1",
+     "color": "White",
+     "hex": "#ededea",
+     "image": "media/mattress-white.svg",
+     "stock": 5
+    }
+   ]
+  },
+  {
+   "name": "Orbit Floor Lamp",
+   "slug": "orbit-floor-lamp",
+   "category": "lamps",
+   "brand": "Northlight",
+   "collection": null,
+   "priceMinor": 14900,
+   "compareAtMinor": null,
+   "material": "Metal",
+   "widthIn": 16,
+   "heightIn": 62,
+   "depthIn": 16,
+   "description": "An arc lamp with a linen shade.",
+   "variants": [
+    {
+     "sku": "CH-1011-1",
+     "color": "Brass",
+     "hex": "#b8924a",
+     "image": "media/lamp-brass.svg",
+     "stock": 10
+    },
+    {
+     "sku": "CH-1011-2",
+     "color": "Black",
+     "hex": "#26272a",
+     "image": "media/lamp-black.svg",
+     "stock": 13
+    }
+   ]
+  },
+  {
+   "name": "Mica Table Lamp",
+   "slug": "mica-table-lamp",
+   "category": "lamps",
+   "brand": "Casa Verde",
+   "collection": null,
+   "priceMinor": 6900,
+   "compareAtMinor": 8900,
+   "material": "Ceramic",
+   "widthIn": 12,
+   "heightIn": 22,
+   "depthIn": 12,
+   "description": "A ceramic lamp with a soft glow.",
+   "variants": [
+    {
+     "sku": "CH-1012-1",
+     "color": "White",
+     "hex": "#ededea",
+     "image": "media/lamp-white.svg",
+     "stock": 3
+    },
+    {
+     "sku": "CH-1012-2",
+     "color": "Sage",
+     "hex": "#8ea58c",
+     "image": "media/lamp-sage.svg",
+     "stock": 0
+    },
+    {
+     "sku": "CH-1012-3",
+     "color": "Rust",
+     "hex": "#a8553a",
+     "image": "media/lamp-rust.svg",
+     "stock": 9
+    }
+   ]
+  },
+  {
+   "name": "Dune Wool Rug",
+   "slug": "dune-wool-rug",
+   "category": "rugs",
+   "brand": "Casa Verde",
+   "collection": null,
+   "priceMinor": 32900,
+   "compareAtMinor": null,
+   "material": "Wool",
+   "widthIn": 96,
+   "heightIn": 1,
+   "depthIn": 120,
+   "description": "A hand-tufted rug with a ridged texture.",
+   "variants": [
+    {
+     "sku": "CH-1013-1",
+     "color": "Oat",
+     "hex": "#d8cbb5",
+     "image": "media/rug-oat.svg",
+     "stock": 0
+    },
+    {
+     "sku": "CH-1013-2",
+     "color": "Rust",
+     "hex": "#a8553a",
+     "image": "media/rug-rust.svg",
+     "stock": 11
+    }
+   ]
+  },
+  {
+   "name": "Fjord Flatweave Rug",
+   "slug": "fjord-flatweave-rug",
+   "category": "rugs",
+   "brand": "Casa Verde",
+   "collection": null,
+   "priceMinor": 18900,
+   "compareAtMinor": 23900,
+   "material": "Recycled fiber",
+   "widthIn": 60,
+   "heightIn": 1,
+   "depthIn": 96,
+   "description": "An easy-clean rug for busy rooms.",
+   "variants": [
+    {
+     "sku": "CH-1014-1",
+     "color": "Navy",
+     "hex": "#2f4468",
+     "image": "media/rug-navy.svg",
+     "stock": 13
+    },
+    {
+     "sku": "CH-1014-2",
+     "color": "Sage",
+     "hex": "#8ea58c",
+     "image": "media/rug-sage.svg",
+     "stock": 4
+    }
+   ]
+  },
+  {
+   "name": "Cove Outdoor Sofa",
+   "slug": "cove-outdoor-sofa",
+   "category": "outdoor",
+   "brand": "Casa Verde",
+   "collection": "Cove",
+   "priceMinor": 79900,
+   "compareAtMinor": 129900,
+   "material": "Aluminum and rope",
+   "widthIn": 90,
+   "heightIn": 33,
+   "depthIn": 33,
+   "description": "A weather-resistant sofa with covers you can wash.",
+   "variants": [
+    {
+     "sku": "CH-1015-1",
+     "color": "Charcoal",
+     "hex": "#4b4f55",
+     "image": "media/sofa-charcoal.svg",
+     "stock": 6
+    },
+    {
+     "sku": "CH-1015-2",
+     "color": "White",
+     "hex": "#ededea",
+     "image": "media/sofa-white.svg",
+     "stock": 9
+    }
+   ]
+  },
+  {
+   "name": "Cove Outdoor Dining Table",
+   "slug": "cove-outdoor-dining-table",
+   "category": "outdoor",
+   "brand": "Casa Verde",
+   "collection": "Cove",
+   "priceMinor": 44900,
+   "compareAtMinor": null,
+   "material": "Aluminum",
+   "widthIn": 70,
+   "heightIn": 29,
+   "depthIn": 36,
+   "description": "Rust-resistant, with room for six.",
+   "variants": [
+    {
+     "sku": "CH-1016-1",
+     "color": "Charcoal",
+     "hex": "#4b4f55",
+     "image": "media/table-charcoal.svg",
+     "stock": 11
+    },
+    {
+     "sku": "CH-1016-2",
+     "color": "White",
+     "hex": "#ededea",
+     "image": "media/table-white.svg",
+     "stock": 14
+    }
+   ]
+  },
+  {
+   "name": "Frostline French Door Refrigerator",
+   "slug": "frostline-french-door-refrigerator",
+   "category": "appliances",
+   "brand": "Northlight",
+   "collection": null,
+   "priceMinor": 189900,
+   "compareAtMinor": 219900,
+   "material": "Stainless steel",
+   "widthIn": 36,
+   "heightIn": 70,
+   "depthIn": 31,
+   "description": "A demo refrigerator with a bottom freezer.",
+   "variants": [
+    {
+     "sku": "CH-1017-1",
+     "color": "Silver",
+     "hex": "#b9bec4",
+     "image": "media/fridge-silver.svg",
+     "stock": 4
+    },
+    {
+     "sku": "CH-1017-2",
+     "color": "Black",
+     "hex": "#26272a",
+     "image": "media/fridge-black.svg",
+     "stock": 7
+    }
+   ]
+  },
+  {
+   "name": "Vista 55 in. Television",
+   "slug": "vista-55-in-television",
+   "category": "electronics",
+   "brand": "Northlight",
+   "collection": null,
+   "priceMinor": 42900,
+   "compareAtMinor": 54900,
+   "material": "Glass and aluminum",
+   "widthIn": 49,
+   "heightIn": 28,
+   "depthIn": 3,
+   "description": "A demo 4K screen on slim feet.",
+   "variants": [
+    {
+     "sku": "CH-1018-1",
+     "color": "Black",
+     "hex": "#26272a",
+     "image": "media/tv-black.svg",
+     "stock": 9
+    }
+   ]
+  },
+  {
+   "name": "Echo Bookshelf Speakers",
+   "slug": "echo-bookshelf-speakers",
+   "category": "electronics",
+   "brand": "Northlight",
+   "collection": null,
+   "priceMinor": 17900,
+   "compareAtMinor": null,
+   "material": "Wood veneer",
+   "widthIn": 7,
+   "heightIn": 12,
+   "depthIn": 9,
+   "description": "A pair of compact speakers.",
+   "variants": [
+    {
+     "sku": "CH-1019-1",
+     "color": "Walnut",
+     "hex": "#6b4a32",
+     "image": "media/speaker-walnut.svg",
+     "stock": 14
+    },
+    {
+     "sku": "CH-1019-2",
+     "color": "Black",
+     "hex": "#26272a",
+     "image": "media/speaker-black.svg",
+     "stock": 5
+    }
+   ]
+  },
+  {
+   "name": "Stack 6-Drawer Dresser",
+   "slug": "stack-6-drawer-dresser",
+   "category": "storage",
+   "brand": "Harbor & Oak",
+   "collection": null,
+   "priceMinor": 54900,
+   "compareAtMinor": 64900,
+   "material": "Engineered wood",
+   "widthIn": 60,
+   "heightIn": 34,
+   "depthIn": 18,
+   "description": "Six smooth-gliding drawers.",
+   "variants": [
+    {
+     "sku": "CH-1020-1",
+     "color": "White",
+     "hex": "#ededea",
+     "image": "media/cabinet-white.svg",
+     "stock": 7
+    },
+    {
+     "sku": "CH-1020-2",
+     "color": "Walnut",
+     "hex": "#6b4a32",
+     "image": "media/cabinet-walnut.svg",
+     "stock": 10
+    }
+   ]
+  },
+  {
+   "name": "Nook Open Bookcase",
+   "slug": "nook-open-bookcase",
+   "category": "storage",
+   "brand": "Harbor & Oak",
+   "collection": null,
+   "priceMinor": 22900,
+   "compareAtMinor": null,
+   "material": "Engineered wood",
+   "widthIn": 32,
+   "heightIn": 72,
+   "depthIn": 13,
+   "description": "Five shelves for books and baskets.",
+   "variants": [
+    {
+     "sku": "CH-1021-1",
+     "color": "Oak",
+     "hex": "#b98b57",
+     "image": "media/cabinet-oak.svg",
+     "stock": 12
+    },
+    {
+     "sku": "CH-1021-2",
+     "color": "White",
+     "hex": "#ededea",
+     "image": "media/cabinet-white.svg",
+     "stock": 0
+    },
+    {
+     "sku": "CH-1021-3",
+     "color": "Black",
+     "hex": "#26272a",
+     "image": "media/cabinet-black.svg",
+     "stock": 6
+    }
+   ]
+  }
+ ]
+}

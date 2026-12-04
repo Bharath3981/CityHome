@@ -1,8 +1,7 @@
 # Local services for development. Nothing here is used in production.
 # Ports are moved away from the defaults so they don't clash with other projects on this machine.
 #
-#   docker compose up -d                       Postgres and Redis (all that Phase 1 and 2 need)
-#   docker compose --profile cart up -d        + DynamoDB Local (Phase 2)
+#   docker compose up -d                       Postgres, Redis, DynamoDB Local (carts) and ElasticMQ (queues, like SQS); the last two are in memory
 #   docker compose --profile search up -d      + Elasticsearch (Phase 6)
 name: cityhome
 
@@ -31,10 +30,13 @@ services:
       retries: 10
 
   dynamodb:
-    profiles: ["cart"]
     image: amazon/dynamodb-local:latest
     command: ["-jar", "DynamoDBLocal.jar", "-inMemory", "-sharedDb"]
     ports: ["127.0.0.1:8100:8000"]
+
+  elasticmq:
+    image: softwaremill/elasticmq-native:latest
+    ports: ["127.0.0.1:9324:9324"]
 
   elasticsearch:
     profiles: ["search"]

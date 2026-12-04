@@ -4,7 +4,7 @@ A **learning demo** of a furniture and home store that works the way cityhome.co
 Engineer job description. It has its own placeholder content: **no logo, photos or text from the real site**.
 It is not published, takes no real payments, and tells search engines not to index it.
 
-Built so far: see [phases](phases/README.md). Database: [schema.sql](schema.sql).
+Built so far: see [phases](phases/README.md). Database: [first migration](../apps/api/prisma/migrations/20261204000000_init/migration.sql).
 
 ## 1. What was observed on the real site (2026-12-04, from the browser only)
 
@@ -59,7 +59,7 @@ flowchart LR
 ```
 CityHome/
   apps/web        Next.js, TypeScript, Tailwind; Redux Toolkit + RTK Query from Phase 2
-  apps/api        Express + TypeScript (routes, controllers, services, repos, dtos); Prisma from Phase 1
+  apps/api        Express + TypeScript (routes, controllers, services, repos, dtos), Prisma
   apps/workers    Lambda handlers (Phase 5)
   infra           AWS CDK (Phase 10)
   e2e             Playwright (Phase 9)
@@ -82,7 +82,7 @@ checkout, orders, payments, inventory, admin). A module calls another through it
 | `/admin/*` | Client components with RTK Query | Interactive tools |
 
 **State:** server pages fetch in Server Components. Cart and admin data use RTK Query. Redux slices hold only
-client state (cart drawer, chosen ZIP code). Filters and page numbers live in the URL.
+client state (cart notice, later the chosen ZIP code). Filters and page numbers live in the URL.
 
 **Quality bar:** WCAG 2.1 AA, semantic HTML, `next/image`, code splitting, LCP under 2.5 s, CLS under 0.1,
 INP under 200 ms, canonical links, product and breadcrumb structured data.
@@ -93,15 +93,16 @@ INP under 200 ms, canonical links, product and breadcrumb structured data.
 |---|---|
 | Auth | register, login, refresh, logout, me |
 | Catalog | `GET /categories`, `/products`, `/products/:number`, `/search`, `/search/suggest` |
-| Delivery | `GET /delivery/estimate?postalCode=&sku=`, `GET /stores?sku=&postalCode=` |
+| Delivery | `GET /delivery/estimate?postalCode=&sku=`, `GET /stores?sku=`, `GET /showrooms` |
 | Cart | `GET /cart`, `POST/PATCH/DELETE /cart/items`, `POST /cart/coupon` |
 | Checkout | `POST /checkout/quote`, `POST /checkout` (needs `Idempotency-Key`) |
 | Orders | `GET /orders`, `/orders/:number`, cancel, return request |
 | Reviews, wishlist | create and list |
+| Payment | `POST /orders/:number/pay` |
 | Webhooks | `POST /webhooks/stripe` |
 | Admin | catalog, imports, stock, shipments, refunds, returns, reviews, audit |
 
-Rules: Zod DTOs, OpenAPI docs, one error shape `{ code, message, details, requestId }`, cursor pagination,
+Rules: Zod DTOs, OpenAPI docs, one error shape `{ code, message, details, requestId }`, page numbers for the catalog (cursors for orders and admin lists),
 server-side permission checks, login in httpOnly cookies, CSRF protection on changing requests.
 
 ## 7. Data stores
@@ -109,7 +110,7 @@ server-side permission checks, login in httpOnly cookies, CSRF protection on cha
 | Store | Holds | Notes |
 |---|---|---|
 | PostgreSQL | Users, catalog, stock, orders, payments, outbox | Source of truth |
-| DynamoDB | Carts: `PK = CART#<userOrGuestId>`, items, `version`, `ttl` | Guest cart merges at login |
+| DynamoDB | Carts: `pk = CART#u:<userId>` or `CART#g:<guestId>`, items, `version`, `ttl` | Guest cart merges at login |
 | Redis | Catalog cache (cache-aside), rate limits | The shop must work without it, only slower |
 | Elasticsearch | `products` index with facets | A copy; reindex into a new index, then swap the alias |
 | S3 | Product media, import files | Served by CloudFront |

@@ -24,6 +24,25 @@ jobs:
     defaults:
       run:
         working-directory: apps/${{ matrix.app }}
+    # The API tests run against a real PostgreSQL, DynamoDB Local and ElasticMQ (the web job ignores them).
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: cityhome
+          POSTGRES_PASSWORD: cityhome_ci_only
+          POSTGRES_DB: cityhome
+        ports: ["5434:5432"]
+        options: >-
+          --health-cmd "pg_isready -U cityhome" --health-interval 5s --health-timeout 3s --health-retries 10
+      dynamodb:
+        image: amazon/dynamodb-local
+        ports: ["8100:8000"]
+      elasticmq:
+        image: softwaremill/elasticmq-native
+        ports: ["9324:9324"]
+    env:
+      TEST_DATABASE_URL: postgresql://cityhome:cityhome_ci_only@localhost:5434/cityhome_test
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
