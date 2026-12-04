@@ -8,6 +8,7 @@ const LOCAL = {
   DYNAMODB_ENDPOINT: "http://localhost:8100",
   SQS_ENDPOINT: "http://localhost:9324",
   WEB_ORIGIN: "http://localhost:3200",
+  REDIS_URL: "redis://localhost:6380",
 };
 
 const schema = z
@@ -18,6 +19,10 @@ const schema = z
     DATABASE_URL: z.string().regex(/^postgres(ql)?:\/\//, "must be a postgresql:// address").optional(),
     JWT_SECRET: z.string().min(32, "must be at least 32 characters").optional(),
     WEB_ORIGIN: z.string().url().optional(), // the only site allowed to send changing requests
+    // Redis: catalog cache and rate limits. The shop works without it, only slower and unprotected.
+    REDIS_URL: z.string().regex(/^rediss?:\/\//, "must be a redis:// address").optional(),
+    // How many proxies in front of the API add the shopper's address to X-Forwarded-For. 0: believe nobody.
+    TRUST_PROXY: z.coerce.number().int().min(0).max(5).default(0),
     AWS_REGION: z.string().default("us-east-1"),
     DYNAMODB_ENDPOINT: z.string().url().optional(), // leave empty on AWS
     CART_TABLE: z.string().min(3).default("cityhome_carts"),
@@ -41,6 +46,7 @@ const schema = z
     JWT_SECRET: value.JWT_SECRET ?? LOCAL.JWT_SECRET,
     WEB_ORIGIN: value.WEB_ORIGIN ?? LOCAL.WEB_ORIGIN,
     DYNAMODB_ENDPOINT: value.DYNAMODB_ENDPOINT ?? (value.NODE_ENV === "production" ? undefined : LOCAL.DYNAMODB_ENDPOINT),
+    REDIS_URL: value.REDIS_URL ?? (value.NODE_ENV === "production" ? undefined : LOCAL.REDIS_URL),
     SQS_ENDPOINT: value.SQS_ENDPOINT ?? (value.NODE_ENV === "production" ? undefined : LOCAL.SQS_ENDPOINT),
   }));
 

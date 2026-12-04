@@ -10,6 +10,7 @@ export default {
   moduleNameMapper: { "^(\\.{1,2}/.*)\\.js$": "$1" },
   globalSetup: "<rootDir>/test/global-setup.ts",
   setupFiles: ["<rootDir>/test/env.ts"],
+  setupFilesAfterEnv: ["<rootDir>/test/after-env.ts"],
   maxWorkers: 1, // the test files share one database
   clearMocks: true,
   restoreMocks: true,

@@ -3,7 +3,8 @@
 // The card fields are Stripe's own, in a frame from Stripe's address: card numbers never touch our page's code or our
 // servers. That keeps the PCI duty as small as it can be.
 import { Elements, PaymentElement, useElements, useStripe } from "@stripe/react-stripe-js";
-import { loadStripe, type Stripe } from "@stripe/stripe-js";
+import type { Stripe } from "@stripe/stripe-js";
+import { loadStripe } from "@stripe/stripe-js/pure";
 import { useState } from "react";
 import { formatMoney } from "@/lib/money";
 import { errorMessage, usePayMutation } from "@/store/api";

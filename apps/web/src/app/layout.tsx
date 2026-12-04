@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { WebVitals } from "@/components/web-vitals";
 import { HeaderAccount } from "@/components/header-account";
 import { getCategories } from "@/lib/catalog";
 import { SITE } from "@/lib/site";
@@ -22,6 +23,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <a href="#main" className="sr-only focus:not-sr-only focus:m-2 focus:rounded focus:bg-gray-900 focus:p-2 focus:text-white">
           Skip to content
         </a>
+        <WebVitals />
         <Providers>
           <header className="border-b border-gray-200">
             <div className="mx-auto max-w-6xl px-4 py-3 text-center">

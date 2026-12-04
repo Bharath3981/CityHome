@@ -9,3 +9,6 @@ process.env.CART_TABLE = "cityhome_carts_test";
 delete process.env.STRIPE_SECRET_KEY;
 delete process.env.STRIPE_PUBLISHABLE_KEY;
 process.env.STRIPE_WEBHOOK_SECRET = "whsec_test_only_not_a_real_secret";
+// Redis database 15 is for tests only: they empty it.
+process.env.REDIS_URL = process.env.TEST_REDIS_URL ?? "redis://localhost:6380/15";
+if (!process.env.REDIS_URL.endsWith("/15")) throw new Error("TEST_REDIS_URL must end in /15: the tests empty that database");

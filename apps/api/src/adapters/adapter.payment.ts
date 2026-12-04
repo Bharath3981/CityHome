@@ -19,7 +19,8 @@ export interface PaymentGateway {
   createIntent(input: { amountMinor: number; currency: string; orderId: string; email: string }): Promise<Intent>;
   getIntent(id: string): Promise<Intent>;
   cancelIntent(id: string): Promise<void>; // throws when the money is already taken or on its way
-  refund(intentId: string): Promise<{ id: string }>;
+  // without options: everything. The key makes a repeated request give the money back only once.
+  refund(intentId: string, part?: { amountMinor: number; key: string }): Promise<{ id: string }>;
 }
 
 const intentOf = (i: Stripe.PaymentIntent): Intent => ({ id: i.id, clientSecret: i.client_secret! });
@@ -39,7 +40,8 @@ function stripeGateway(secretKey: string, publishableKey: string): PaymentGatewa
     async cancelIntent(id) {
       await stripe.paymentIntents.cancel(id);
     },
-    refund: async (intentId) => stripe.refunds.create({ payment_intent: intentId }, { idempotencyKey: `late-${intentId}` }),
+    refund: async (intentId, part) =>
+      stripe.refunds.create({ payment_intent: intentId, amount: part?.amountMinor }, { idempotencyKey: part?.key ?? `late-${intentId}` }),
   };
 }
 

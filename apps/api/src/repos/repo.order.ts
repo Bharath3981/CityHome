@@ -30,7 +30,11 @@ export const releaseStock = (tx: Tx, locationId: string, variantId: string, quan
 // ---------- orders ----------
 export const create = (tx: Tx, data: Prisma.customer_orderUncheckedCreateInput) => tx.customer_order.create({ data });
 
-const withLines = { order_item: { orderBy: { sku: "asc" } }, stock_reservation: true } satisfies Prisma.customer_orderInclude;
+const withLines = {
+  order_item: { orderBy: { sku: "asc" }, include: { shipment_item: true, return_request: { orderBy: { requested_at: "asc" } } } },
+  shipment: true,
+  stock_reservation: true,
+} satisfies Prisma.customer_orderInclude;
 export const findByNumber = (number: number) => db.customer_order.findUnique({ where: { number }, include: withLines });
 export const findByUser = (userId: string) => db.customer_order.findMany({ where: { user_id: userId }, orderBy: { placed_at: "desc" }, take: 20, include: withLines });
 export type OrderRow = NonNullable<Awaited<ReturnType<typeof findByNumber>>>;

@@ -3,7 +3,7 @@ import { Providers } from "@/store/providers";
 import { OrderView } from "./order-view";
 
 const confirmPayment = jest.fn(async () => ({ error: { message: "Your card was declined." } }));
-jest.mock("@stripe/stripe-js", () => ({ loadStripe: jest.fn(async () => null) }));
+jest.mock("@stripe/stripe-js/pure", () => ({ loadStripe: jest.fn(async () => null) }));
 jest.mock("@stripe/react-stripe-js", () => ({
   Elements: ({ children }: { children: React.ReactNode }) => children,
   PaymentElement: () => <div>card fields</div>,
@@ -11,7 +11,7 @@ jest.mock("@stripe/react-stripe-js", () => ({
   useElements: () => ({}),
 }));
 
-const order = { number: 12, status: "PENDING_PAYMENT", fulfilment: "DELIVERY", email: "a@example.test", date: "2026-12-08", heldUntil: null, lines: [], subtotalMinor: 80000, deliveryMinor: 4900, taxMinor: 5600, totalMinor: 90500, currency: "USD" };
+const order = { number: 12, status: "PENDING_PAYMENT", fulfilment: "DELIVERY", email: "a@example.test", date: "2026-12-08", heldUntil: null, lines: [], returns: [], subtotalMinor: 80000, deliveryMinor: 4900, taxMinor: 5600, totalMinor: 90500, currency: "USD" };
 
 function fakeApi(statuses: string[]) {
   global.fetch = jest.fn(async (input: Request) => {
