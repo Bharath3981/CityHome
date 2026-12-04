@@ -9,6 +9,7 @@ import { useAppDispatch } from "@/store/store";
 import { noticeShown } from "@/store/ui";
 import { DeliveryCheck } from "./delivery-check";
 import { Price } from "./price";
+import { WishButton } from "./wish-button";
 
 type Stock = Availability["variants"] | "loading" | "unknown";
 
@@ -88,6 +89,7 @@ export function ProductView({ product }: Readonly<{ product: Product }>) {
             {errorMessage(adding.error)}
           </p>
         )}
+        <WishButton sku={variant.sku} />
         <DeliveryCheck sku={variant.sku} />
         <p className="text-gray-800">{product.description}</p>
         <h2 className="text-lg font-semibold">Specifications</h2>

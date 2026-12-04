@@ -1,0 +1,16 @@
+{
+  "name": "@cityhome/infra",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "synth": "CDK_DISABLE_CLI_TELEMETRY=1 cdk synth --quiet --no-notices",
+    "diff": "CDK_DISABLE_CLI_TELEMETRY=1 cdk diff",
+    "deploy": "CDK_DISABLE_CLI_TELEMETRY=1 cdk deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/stack.test.ts"
+  },
+  "dependencies": { "aws-cdk-lib": "2.278.0", "constructs": "10.8.1" },
+  "devDependencies": { "@types/node": "22.15.3", "aws-cdk": "2.1149.0", "tsx": "4.19.4", "typescript": "5.8.3" }
+}

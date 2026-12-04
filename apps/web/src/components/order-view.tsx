@@ -3,12 +3,12 @@
 import { useEffect } from "react";
 import { formatDay } from "@/lib/day";
 import { formatMoney } from "@/lib/money";
+import { STATUS } from "@/lib/status";
 import { api, errorMessage, useCancelOrderMutation, useOrderQuery } from "@/store/api";
 import { useAppDispatch } from "@/store/store";
 import { PaymentSection } from "./payment-section";
+import { Returns } from "./returns";
 import { Totals } from "./totals";
-
-export const STATUS: Record<string, string> = { PENDING_PAYMENT: "Waiting for payment", CANCELLED: "Cancelled", CONFIRMED: "Confirmed" };
 
 // returned: Stripe sent the browser back. That is not proof of payment; we wait until the server has heard it from Stripe.
 export function OrderView({ number, returned }: Readonly<{ number: number; returned?: string }>) {
@@ -51,6 +51,7 @@ export function OrderView({ number, returned }: Readonly<{ number: number; retur
         ))}
       </ul>
       <Totals amounts={order} />
+      <Returns order={order} />
       {order.status === "PENDING_PAYMENT" && !waiting && <PaymentSection number={order.number} totalMinor={order.totalMinor} currency={order.currency} />}
       {order.status === "PENDING_PAYMENT" && (
         <button type="button" disabled={cancelling.isLoading} onClick={() => cancel(order.number)} className="rounded border border-gray-300 px-4 py-2">

@@ -18,6 +18,11 @@ export function HeaderAccount() {
       <Link href={me?.user ? "/account" : "/login"} className="hover:underline">
         {me?.user ? me.user.name : "Log in"}
       </Link>
+      {me?.user && me.user.role !== "CUSTOMER" && (
+        <Link href="/admin" className="hover:underline">
+          Admin
+        </Link>
+      )}
       <Link href="/cart" className="hover:underline" aria-label={`Cart, ${count} ${count === 1 ? "item" : "items"}`}>
         Cart ({count})
       </Link>

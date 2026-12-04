@@ -1,16 +1,26 @@
 // The rules of the catalog. A service knows nothing about HTTP.
+import { createHash } from "node:crypto";
 import type { AvailabilityDto, CategoryDto, ProductDetailDto, ProductListDto, ProductListQuery } from "../dtos/dto.catalog.js";
 import { NotFoundError } from "../errors/error.app.js";
 import { toCategoryTree, toProductCard, toProductDetail } from "../mappers/mapper.catalog.js";
 import * as catalogRepo from "../repos/repo.catalog.js";
+import { cached } from "./service.cache.js";
 
 const LOW_STOCK = 3;
+// Seconds an answer may be old. Availability, cart and checkout prices are never cached.
+const TTL = { categories: 300, list: 60, product: 60 };
 
-export async function getCategories(): Promise<CategoryDto[]> {
-  return toCategoryTree(await catalogRepo.listCategories());
+export function getCategories(): Promise<CategoryDto[]> {
+  return cached("categories", TTL.categories, async () => toCategoryTree(await catalogRepo.listCategories()));
 }
 
-export async function listProducts(query: ProductListQuery): Promise<ProductListDto> {
+export function listProducts(query: ProductListQuery): Promise<ProductListDto> {
+  // the same question in another order must find the same answer
+  const key = JSON.stringify({ ...query, color: [...query.color].sort(), brand: [...query.brand].sort() });
+  return cached(`list:${createHash("sha256").update(key).digest("base64url")}`, TTL.list, () => loadList(query));
+}
+
+async function loadList(query: ProductListQuery): Promise<ProductListDto> {
   const { category, color, brand, maxPrice, inStock, deals, sort, page, pageSize } = query;
   if (category) {
     const exists = (await catalogRepo.listCategories()).some((c) => c.slug === category);
@@ -29,8 +39,8 @@ const findOrFail = async (number: number) => {
   return row;
 };
 
-export async function getProduct(number: number): Promise<ProductDetailDto> {
-  return toProductDetail(await findOrFail(number));
+export function getProduct(number: number): Promise<ProductDetailDto> {
+  return cached(`product:${number}`, TTL.product, async () => toProductDetail(await findOrFail(number)));
 }
 
 export async function getAvailability(number: number): Promise<AvailabilityDto> {

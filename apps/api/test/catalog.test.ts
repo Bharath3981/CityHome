@@ -2,6 +2,7 @@
 import request from "supertest";
 import { app } from "../src/app.js";
 import { db } from "../src/repos/repo.client.js";
+import { invalidateCatalog } from "../src/services/service.cache.js";
 
 afterAll(() => db.$disconnect());
 
@@ -87,10 +88,12 @@ describe("product", () => {
   it("hides a product that is not published", async () => {
     const card = await first();
     await db.product.update({ where: { number: card.number }, data: { status: "DRAFT" } });
+    await invalidateCatalog(); // whoever changes the catalog clears the cache
     try {
       expect((await get(`/v1/products/${card.number}`)).status).toBe(404);
     } finally {
       await db.product.update({ where: { number: card.number }, data: { status: "PUBLISHED" } });
+      await invalidateCatalog();
     }
   });
 

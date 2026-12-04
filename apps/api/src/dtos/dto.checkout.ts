@@ -52,5 +52,6 @@ export interface OrderDto extends Omit<QuoteDto, "lines"> {
   fulfilment: "DELIVERY" | "PICKUP";
   email: string;
   heldUntil: string | null; // unpaid: the stock is kept for you until then
-  lines: { sku: string; name: string; quantity: number; unitPriceMinor: number; lineTotalMinor: number }[];
+  lines: { sku: string; name: string; quantity: number; unitPriceMinor: number; lineTotalMinor: number; returnable: number }[];
+  returns: { sku: string; quantity: number; status: string }[];
 }

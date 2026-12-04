@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { formatMoney } from "@/lib/money";
 import { useOrdersQuery } from "@/store/api";
-import { STATUS } from "./order-view";
+import { STATUS } from "@/lib/status";
 
 export function OrderList() {
   const { data, isLoading, isError } = useOrdersQuery(undefined, { refetchOnMountOrArgChange: true });

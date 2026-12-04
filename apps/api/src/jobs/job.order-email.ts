@@ -26,6 +26,12 @@ export async function orderEmail(body: string, send: Mailer): Promise<void> {
     "order.cancelled": [`Order ${number} was cancelled`, `Your order was cancelled.\n\n${items}`],
     "order.refunded": [`Order ${number}: your money is on its way back`, `Your payment arrived after the order was cancelled, so we refunded ${money(order.total_minor)}.`],
   };
+  Object.assign(text, {
+    "order.shipped": [`Order ${number} is on its way`, `Items of your order have been shipped.\n\n${items}`],
+    "order.delivered": [`Order ${number} was delivered`, `We hope you like it. You can return items for 30 days.`],
+    "order.cancelled_refunded": [`Order ${number} was cancelled and refunded`, `We cancelled your order and sent your money back.\n\n${items}`],
+    "return.refunded": [`Order ${number}: your return is refunded`, `We received your return and sent the money back.`],
+  } satisfies Record<string, [string, string]>);
   const chosen = text[type];
   // Sent first, recorded after: if we stop in between, the buyer gets it twice, which is better than never.
   if (chosen) await send({ to: order.email, subject: chosen[0], text: `${chosen[1]}\n\nCity Home is a learning demo. Nothing was really sold.` });

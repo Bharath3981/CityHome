@@ -18,4 +18,8 @@ export default function globalSetup(): void {
   });
   run("tsx", ["prisma/seed.ts"]);
   run("tsx", ["scripts/cart-setup.ts"]);
+  // nothing cached or counted in an earlier run
+  const redis = process.env.TEST_REDIS_URL ?? "redis://localhost:6380/15";
+  if (!redis.endsWith("/15")) throw new Error("TEST_REDIS_URL must end in /15: the tests empty that database");
+  execFileSync("node", ["-e", "const R=require('ioredis');const r=new R(process.argv[1]);r.flushdb().then(()=>r.quit())", redis], { stdio: "pipe" });
 }

@@ -24,7 +24,7 @@ jobs:
     defaults:
       run:
         working-directory: apps/${{ matrix.app }}
-    # The API tests run against a real PostgreSQL, DynamoDB Local and ElasticMQ (the web job ignores them).
+    # The API tests run against a real PostgreSQL, Redis, DynamoDB Local and ElasticMQ (the web job ignores them).
     services:
       postgres:
         image: postgres:15
@@ -35,6 +35,9 @@ jobs:
         ports: ["5434:5432"]
         options: >-
           --health-cmd "pg_isready -U cityhome" --health-interval 5s --health-timeout 3s --health-retries 10
+      redis:
+        image: redis:7
+        ports: ["6380:6379"]
       dynamodb:
         image: amazon/dynamodb-local
         ports: ["8100:8000"]
@@ -55,3 +58,71 @@ jobs:
       - run: yarn typecheck
       - run: yarn test
       - run: yarn build
+
+  # The shop in a real browser: its own API and web server against fresh services.
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: cityhome
+          POSTGRES_PASSWORD: cityhome_ci_only
+          POSTGRES_DB: cityhome
+        ports: ["5434:5432"]
+        options: >-
+          --health-cmd "pg_isready -U cityhome" --health-interval 5s --health-timeout 3s --health-retries 10
+      redis:
+        image: redis:7
+        ports: ["6380:6379"]
+      dynamodb:
+        image: amazon/dynamodb-local
+        ports: ["8100:8000"]
+      elasticmq:
+        image: softwaremill/elasticmq-native
+        ports: ["9324:9324"]
+    env:
+      TEST_DATABASE_URL: postgresql://cityhome:cityhome_ci_only@localhost:5434/cityhome_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: yarn install --frozen-lockfile
+        working-directory: apps/api
+      - run: yarn install --frozen-lockfile
+        working-directory: apps/web
+      - run: yarn install --frozen-lockfile
+        working-directory: e2e
+      - run: yarn playwright install --with-deps chromium
+        working-directory: e2e
+      - run: yarn typecheck
+        working-directory: e2e
+      - run: yarn test
+        working-directory: e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: e2e/playwright-report
+
+  # The AWS template is built and checked. Nothing is deployed from here.
+  infra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: yarn install --frozen-lockfile
+        working-directory: apps/api
+      - run: yarn install --frozen-lockfile
+        working-directory: infra
+      - run: yarn typecheck
+        working-directory: infra
+      - run: yarn test
+        working-directory: infra
+      - run: yarn synth
+        working-directory: infra

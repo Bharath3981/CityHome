@@ -11,10 +11,10 @@ what is left, and interview questions on it.
 | 3 | ZIP code delivery dates, store pickup, checkout, stock reservation | E-commerce domain, concurrency | **Done** | [PHASE-3](PHASE-3.md) |
 | 4 | Stripe test payments, webhooks, order states | Payments, idempotency, PCI | **Done** | [PHASE-4](PHASE-4.md) |
 | 5 | Outbox, queues, workers, emails, Step Functions | Event-driven | **Done** locally | [PHASE-5](PHASE-5.md) |
-| 6 | Search, suggestions, filters, reindexing | Elasticsearch | Next | |
-| 7 | Caching and rate limits | Redis | Planned | |
-| 8 | Admin, shipments, returns, reviews, wishlist, catalog import | Ownership of real flows | Planned | |
-| 9 | Accessibility, Web Vitals, Playwright, tracing | Quality, observability | Planned | |
-| 10 | AWS with CDK, alarms, runbook, Builder.io home page | AWS, IaC, CMS | Planned | |
+| 6 | Search, suggestions, filters, reindexing | Elasticsearch | Skipped for now | |
+| 7 | Caching and rate limits | Redis | **Done** locally | [PHASE-7](PHASE-7.md) |
+| 8 | Admin, shipments, returns, reviews, wishlist, catalog import | Ownership of real flows | **Done** locally | [PHASE-8](PHASE-8.md) |
+| 9 | Accessibility, Web Vitals, Playwright, tracing | Quality, observability | **Done** locally | [PHASE-9](PHASE-9.md) |
+| 10 | AWS with CDK, alarms, runbook, Builder.io home page | AWS, IaC, CMS | **Code done**, not deployed | [PHASE-10](PHASE-10.md) |
 
 Phases 0 to 4 already make a demo with a real payment flow.

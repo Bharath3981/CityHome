@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useLogoutMutation, useMeQuery } from "@/store/api";
 import { OrderList } from "./order-list";
+import { Wishlist } from "./wishlist";
 
 // What is shown here is only convenience. The protection is in the API, which checks the cookie on every request.
 export function AccountView() {
@@ -29,6 +30,7 @@ export function AccountView() {
         Log out
       </button>
       <OrderList />
+      <Wishlist />
     </div>
   );
 }

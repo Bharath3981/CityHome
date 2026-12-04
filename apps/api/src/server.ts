@@ -1,6 +1,7 @@
 import { app, logger } from "./app.js";
 import { env } from "./config/env.js";
 import { db } from "./repos/repo.client.js";
+import { closeRedis } from "./repos/repo.redis.js";
 import { releaseExpired } from "./services/service.order.js";
 
 const server = app.listen(env.PORT, () => logger.info(`CityHome API on http://localhost:${env.PORT}`));
@@ -18,6 +19,6 @@ for (const signal of ["SIGINT", "SIGTERM"] as const) {
   process.once(signal, () => {
     logger.info(`${signal}: closing`);
     clearInterval(sweeper);
-    server.close(() => void db.$disconnect().then(() => process.exit(0)));
+    server.close(() => void Promise.all([db.$disconnect(), closeRedis()]).then(() => process.exit(0)));
   });
 }

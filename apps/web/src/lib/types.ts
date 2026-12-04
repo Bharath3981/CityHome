@@ -108,7 +108,25 @@ export interface Quote {
   date: string;
 }
 
-export interface Order extends Quote {
+export interface Wish {
+  sku: string;
+  color: string;
+  name: string;
+  productNumber: number;
+  slug: string;
+  priceMinor: number;
+  currency: string;
+}
+
+export interface Reviews {
+  average: number | null;
+  count: number;
+  reviews: { id: string; rating: number; body: string; author: string; at: string }[];
+}
+
+export interface Order extends Omit<Quote, "lines"> {
+  lines: (Quote["lines"][number] & { returnable: number })[];
+  returns: { sku: string; quantity: number; status: string }[];
   number: number;
   status: string;
   fulfilment: "DELIVERY" | "PICKUP";

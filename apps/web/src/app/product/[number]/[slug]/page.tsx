@@ -3,6 +3,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { ProductView } from "@/components/product-view";
+import { ReviewSection } from "@/components/review-section";
 import { getProduct } from "@/lib/catalog";
 
 // Incremental Static Regeneration: a product page is built the first time somebody asks for it, then served from the
@@ -39,6 +40,7 @@ export default async function ProductPage({ params }: Props) {
     <>
       <Breadcrumbs items={[...crumbs, { name: product.name }]} />
       <ProductView product={product} />
+      <ReviewSection number={product.number} />
       <JsonLd
         data={{
           "@context": "https://schema.org",
