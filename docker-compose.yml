@@ -1,0 +1,49 @@
+# Local services for development. Nothing here is used in production.
+# Ports are moved away from the defaults so they don't clash with other projects on this machine.
+#
+#   docker compose up -d                       Postgres and Redis (all that Phase 1 and 2 need)
+#   docker compose --profile cart up -d        + DynamoDB Local (Phase 2)
+#   docker compose --profile search up -d      + Elasticsearch (Phase 6)
+name: cityhome
+
+services:
+  postgres:
+    image: postgres:15
+    ports: ["127.0.0.1:5434:5432"]
+    environment:
+      POSTGRES_DB: cityhome
+      POSTGRES_USER: cityhome
+      POSTGRES_PASSWORD: cityhome_local_dev # local development only
+    volumes: [postgres-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cityhome -d cityhome"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7
+    ports: ["127.0.0.1:6380:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  dynamodb:
+    profiles: ["cart"]
+    image: amazon/dynamodb-local:latest
+    command: ["-jar", "DynamoDBLocal.jar", "-inMemory", "-sharedDb"]
+    ports: ["127.0.0.1:8100:8000"]
+
+  elasticsearch:
+    profiles: ["search"]
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.13.4
+    ports: ["127.0.0.1:9201:9200"]
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false" # local development only
+      ES_JAVA_OPTS: "-Xms512m -Xmx512m"
+
+volumes:
+  postgres-data:

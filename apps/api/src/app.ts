@@ -1,0 +1,26 @@
+// The Express app, without listening: tests use it directly, and server.ts (later a Lambda handler) starts it.
+import express from "express";
+import helmet from "helmet";
+import { pino } from "pino";
+import { pinoHttp } from "pino-http";
+import { env } from "./config/env.js";
+import { errorHandler, notFound } from "./middlewares/middleware.error.js";
+import { requestId } from "./middlewares/middleware.request-id.js";
+import { v1Router } from "./routes/route.index.js";
+
+// Structured (JSON) logs. Cookies and the Authorization header are never written.
+export const logger = pino({
+  level: env.NODE_ENV === "test" ? "silent" : env.LOG_LEVEL,
+  redact: ["req.headers.authorization", "req.headers.cookie", 'res.headers["set-cookie"]'],
+});
+
+export const app = express();
+
+app.disable("x-powered-by");
+app.use(requestId);
+app.use(pinoHttp({ logger, genReqId: (_req, res) => String((res as express.Response).locals.requestId) }));
+app.use(helmet());
+app.use(express.json({ limit: "100kb" }));
+app.use("/v1", v1Router);
+app.use(notFound);
+app.use(errorHandler); // must be last

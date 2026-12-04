@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "cityhome-api", "runtimeExecutable": "yarn", "runtimeArgs": ["--cwd", "apps/api", "dev"], "port": 5200 },
+    { "name": "cityhome-web", "runtimeExecutable": "yarn", "runtimeArgs": ["--cwd", "apps/web", "dev"], "port": 3200 }
+  ]
+}
